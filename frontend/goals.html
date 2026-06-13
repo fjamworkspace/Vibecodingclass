@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اهداف پس‌انداز — مدیریت مالی شخصی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-wallet"></i></div>
+        <span>مدیریت مالی</span>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"><i class="fas fa-user"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="userName">...</span>
+        <span class="user-email" id="userEmail">...</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard.html" class="nav-item" data-page="dashboard"><i class="fas fa-chart-pie"></i><span>داشبورد</span></a>
+      <a href="/transactions.html" class="nav-item" data-page="transactions"><i class="fas fa-exchange-alt"></i><span>تراکنش‌ها</span></a>
+      <a href="/budgets.html" class="nav-item" data-page="budgets"><i class="fas fa-wallet"></i><span>بودجه‌ها</span></a>
+      <a href="/goals.html" class="nav-item" data-page="goals"><i class="fas fa-bullseye"></i><span>اهداف پس‌انداز</span></a>
+      <a href="/calendar.html" class="nav-item" data-page="calendar"><i class="fas fa-calendar-alt"></i><span>تقویم مالی</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>خروج از حساب</span></button>
+    </div>
+  </aside>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <h1 class="page-title">اهداف پس‌انداز</h1>
+      </div>
+      <div class="header-right">
+        <span class="current-date" id="currentDate"></span>
+        <button class="btn btn-primary" onclick="openAddModal()">
+          <i class="fas fa-plus"></i> هدف جدید
+        </button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div id="goalsContainer">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title"></span>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body"></div>
+    <div class="modal-footer"></div>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-dialog">
+    <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+    <p class="confirm-title">حذف هدف</p>
+    <p class="confirm-message"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-danger" id="confirmBtn">حذف</button>
+      <button class="btn btn-ghost" id="cancelConfirmBtn">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/goals.js"></script>
+</body>
+</html>

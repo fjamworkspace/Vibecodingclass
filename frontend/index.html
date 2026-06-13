@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت مالی شخصی — ورود</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- Decorative left panel -->
+  <div class="auth-side">
+    <div class="auth-side-content">
+      <div class="auth-side-logo"><i class="fas fa-wallet"></i></div>
+      <h2>مدیریت هوشمند<br>امور مالی شخصی</h2>
+      <p>با این سامانه درآمد، هزینه، بودجه و اهداف پس‌انداز خود را به‌سادگی مدیریت کنید.</p>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon"><i class="fas fa-chart-pie"></i></div>
+          <div class="auth-feature-text">
+            <strong>داشبورد تحلیلی</strong>
+            <span>نمودارها و گزارش‌های ماهانه</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon"><i class="fas fa-wallet"></i></div>
+          <div class="auth-feature-text">
+            <strong>مدیریت بودجه</strong>
+            <span>کنترل هزینه‌ها بر اساس دسته‌بندی</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon"><i class="fas fa-bullseye"></i></div>
+          <div class="auth-feature-text">
+            <strong>اهداف پس‌انداز</strong>
+            <span>پیگیری پیشرفت به سمت هدف</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon"><i class="fas fa-calendar-alt"></i></div>
+          <div class="auth-feature-text">
+            <strong>تقویم مالی</strong>
+            <span>یادآوری رویدادهای هزینه‌بر</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form panel -->
+  <div class="auth-panel">
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i class="fas fa-wallet"></i></div>
+        <h1>مدیریت مالی شخصی</h1>
+        <p>به حساب کاربری خود دسترسی داشته باشید</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">ورود</button>
+        <button class="auth-tab"        onclick="switchTab('register')">ثبت‌نام</button>
+      </div>
+
+      <!-- Login form -->
+      <div id="loginForm" class="auth-form active">
+        <div id="loginError" class="auth-error">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="loginErrorMsg"></span>
+        </div>
+        <div class="form-group">
+          <label>ایمیل</label>
+          <input type="email" id="loginEmail" class="auth-input" placeholder="example@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور</label>
+          <input type="password" id="loginPassword" class="auth-input" placeholder="رمز عبور خود را وارد کنید" autocomplete="current-password">
+        </div>
+        <button class="auth-btn" id="loginBtn" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i> ورود به حساب
+        </button>
+      </div>
+
+      <!-- Register form -->
+      <div id="registerForm" class="auth-form">
+        <div id="registerError" class="auth-error">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="registerErrorMsg"></span>
+        </div>
+        <div class="form-group">
+          <label>نام (اختیاری)</label>
+          <input type="text" id="registerName" class="auth-input" placeholder="نام شما">
+        </div>
+        <div class="form-group">
+          <label>ایمیل</label>
+          <input type="email" id="registerEmail" class="auth-input" placeholder="example@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور (حداقل ۸ کاراکتر)</label>
+          <input type="password" id="registerPassword" class="auth-input" placeholder="رمز عبور انتخابی" autocomplete="new-password">
+        </div>
+        <button class="auth-btn" id="registerBtn" onclick="handleRegister()">
+          <i class="fas fa-user-plus"></i> ساخت حساب کاربری
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
